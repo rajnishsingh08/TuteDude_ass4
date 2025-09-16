@@ -1,0 +1,36 @@
+#TASK 1
+print("Task 1")
+
+
+try:
+    with open("sample.txt","r") as file:
+        for line in file:
+            print(line)
+except FileNotFoundError:
+    print("The file 'sample.txt' was not found.")
+except Exception as e:
+    print(f"An error occurred: {e}")
+
+
+
+#TASK 2
+print("\n Task 2 \n")
+
+
+
+user_input_write = input("Enter text to write to the file: ")
+with open('output.txt', 'w') as file:
+    file.write(user_input_write + '\n')
+print("Data successfully written to output.txt.")
+
+
+user_input_append = input("Enter additional text to append: ")
+with open('output.txt', 'a') as file:
+    file.write(user_input_append + '\n')
+print("Data successfully appended.")
+
+
+print("\nFinal content of output.txt:")
+with open('output.txt', 'r') as file:
+    final_content = file.read()
+    print(final_content)
